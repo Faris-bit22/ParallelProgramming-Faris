@@ -1,59 +1,48 @@
-# Assignment 6 - OpenMP
+# LAB08 - Parallel Programming
 
-## About this lab
+In this lab I worked with MPI. The task was to calculate the sum of an array with 10000 elements using different numbers of processes.
 
-In this lab, I tested three versions of a stencil program. I wanted to see if the program would run faster when using OpenMP.
+I completed the missing parts in PartialSum.c.
 
-I used Ubuntu WSL and GCC 15.2.0.
+I used MPI_Allgather to collect the sizes of local arrays, MPI_Scatterv to send parts of the array to each process and MPI_Reduce to get the final sum.
 
-## My results
+My computer:
+- Intel Core i7-4600U
+- 2 physical cores and 4 logical processors
+- Ubuntu WSL
 
-I tested the first version with one thread and the other two versions with 4 threads.
+## Running the program
 
-| Program | Threads | Total time (s) |
-|---|---|---|
-| stencil.c | 1 | 181.939756 |
-| stencil_opt4.c | 4 | 134.351674 |
-| stencil_opt6.c | 4 | 139.054801 |
+I compiled the program with make.
 
-The first program was the slowest because it runs without OpenMP.
+Commands I used:
 
-The second program was the fastest in my test.
+    mpirun -n 2 ./PartialSum
+    mpirun --oversubscribe -n 4 ./PartialSum
+    mpirun --oversubscribe -n 8 ./PartialSum
 
-The third program was also faster than the first one, but a little slower than the second one.
+## Results
 
-## Questions
+2 processes:
+- Elements per process: 5000
+- Scatter time: 0.000075 sec
+- Reduce time: 0.000016 sec
+- Total sum: 50005000
 
-### 1. How many threads did I use?
+4 processes:
+- Elements per process: 2500
+- Scatter time: 0.001166 sec
+- Reduce time: 0.000858 sec
+- Total sum: 50005000
 
-I used 1 thread for the normal version and 4 threads for the OpenMP versions.
+8 processes:
+- Elements per process: 1250
+- Scatter time: 0.004406 sec
+- Reduce time: 0.000013 sec
+- Total sum: 50005000
 
-### 2. What was improved?
+At first I had an error when I tried to run the program with 4 and 8 processes. I used --oversubscribe and then the program worked.
 
-The main change was that OpenMP allowed different threads to work on parts of the program at the same time.
+The final sum was the same in all three tests. More processes did not make the program faster in every test because the array is small and my computer has only 2 physical cores.
 
-The optimized versions also try to reduce the time threads spend waiting for each other.
-
-### 3. What is the difference between implicit and explicit barriers?
-
-A barrier is a place where threads wait for each other before continuing.
-
-An implicit barrier is added automatically by OpenMP.
-
-An explicit barrier is written directly in the code using `#pragma omp barrier`.
-
-In stencil_opt4.c, there are implicit barriers, and `nowait` is used to skip one of them.
-
-In stencil_opt6.c, explicit barriers are used to make threads wait at certain points.
-
-The normal stencil.c version does not use OpenMP barriers.
-
-## Conclusion
-
-From my results, OpenMP made the program faster. The best result was with stencil_opt4.c.
-
-## Terminal screenshot
-
-![My terminal results](terminal.png)
-
-More detailed timings are saved in results.txt.
+In this lab I learned how to split an array between processes and how to get the total sum using MPI.
