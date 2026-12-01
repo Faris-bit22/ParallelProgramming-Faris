@@ -1,0 +1,14 @@
+BabelStream
+Version: 5.0
+Implementation: OpenMP
+Running triad 100 times
+Number of elements: 4194304
+Precision: float
+Array size: 16.8 MB (=0.0 GB)
+Total size: 50.3 MB (=0.1 GB)
+Init: 0.009062 s (=5553.898305 MBytes/sec)
+Read: 0.019871 s (=2532.957846 MBytes/sec)
+Function    MBytes/sec  Min (sec)   Max         Average     
+--------------------------------
+Runtime (seconds): 0.43977
+Bandwidth (GB/s):  11.445
